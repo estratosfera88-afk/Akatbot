@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#0a090b" />
+    <meta name="description" content="Docs oficial dos bots do servidor Akatsuki." />
+    <title>Home — AKATSUKI DOCS</title>
+    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://i.postimg.cc" />
+    <link rel="preload" as="image" href="https://i.postimg.cc/3JhJJL1S/Untitled-design-20261117-013051-0000.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="https://i.postimg.cc/05Vnf44W/file-00000000d7dc71f59d69c0698e646d75(1).png" />
+    <link rel="preload" as="image" href="https://i.postimg.cc/gJFSCBbX/20261215-210951-0000.png" />
+    <link rel="preload" as="image" href="https://i.postimg.cc/1XcrSkYC/Picsart-26-12-16-18-12-05-220.png" />
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/3JhJJL1S/Untitled-design-20261117-013051-0000.png" />
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  font-family: 'Manrope', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --page: #09090b;
+  --page-2: #130b0f;
+  --surface-elevated: #141013;
+  --text: #f5f1f2;
+  --text-soft: #c1b8bc;
+  --muted: #80767b;
+  --muted-2: #655b60;
+  --line: rgba(255, 255, 255, .075);
+  --line-strong: rgba(255, 255, 255, .12);
+  --glass: rgba(255, 255, 255, .035);
+  --glass-strong: rgba(255, 255, 255, .06);
+  --sidebar: rgba(13, 11, 13, .92);
+  --topbar-bg: rgba(9, 9, 11, .86);
+  --accent: #d52b3f;
+  --accent-bright: #f04458;
+  --accent-soft: rgba(213, 43, 63, .14);
+  --premium: #f47fff;
+  --premium-deep: #d65ce6;
+  --premium-soft: rgba(244, 127, 255, .14);
+  --green: #65d49a;
+  --discord: #5865F2;
+  --discord-hover: #4752C4;
+  --discord-border: rgba(121, 131, 245, .55);
+  --shadow: 0 14px 36px rgba(0, 0, 0, .38);
+  --ease-snappy: cubic-bezier(.2, .8, .2, 1);
+  --ease-theme: cubic-bezier(.4, 0, .2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #f8f5f4;
+  --page-2: #fffafa;
+  --surface-elevated: #fffbfa;
+  --text: #21191c;
+  --text-soft: #55464b;
+  --muted: #78696e;
+  --muted-2: #92858a;
+  --line: rgba(68, 22, 31, .09);
+  --line-strong: rgba(91, 26, 39, .15);
+  --glass: rgba(255, 255, 255, .72);
+  --glass-strong: rgba(255, 255, 255, .92);
+  --sidebar: rgba(255, 250, 249, .92);
+  --topbar-bg: rgba(248, 245, 244, .88);
+  --accent: #a91f34;
+  --accent-bright: #c3223b;
+  --accent-soft: rgba(169, 31, 52, .09);
+  --premium: #c93be0;
+  --premium-deep: #a524ba;
+  --premium-soft: rgba(201, 59, 224, .11);
+  --green: #208653;
+  --shadow: 0 14px 36px rgba(100, 40, 49, .12);
+}
+
+* { box-sizing: border-box; }
+html {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--text);
+  background-color: var(--page);
+  background-image:
+    radial-gradient(ellipse at 85% -12%, rgba(135, 17, 39, .24), transparent 45%),
+    radial-gradient(ellipse at 50% 105%, rgba(92, 17, 36, .16), transparent 40%),
+    linear-gradient(135deg, #09090b, #130b0f);
+  transition: color 140ms var(--ease-theme), background-color 140ms var(--ease-theme);
+  position: relative;
+}
+
+.theme-light-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 91% -12%, rgba(172, 34, 57, .12), transparent 45%),
+    radial-gradient(ellipse at 20% 110%, rgba(218, 100, 115, .12), transparent 42%),
+    linear-gradient(135deg, #f8f5f4, #fffafa);
+  opacity: 0;
+  transform: translateZ(0);
+  will-change: opacity;
+  transition: opacity 140ms var(--ease-theme);
+}
+:root[data-theme='light'] .theme-light-layer { opacity: 1; }
+
+button, input, select { font: inherit; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+
+.ambient {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .14;
+  transform: translateZ(0);
+}
+.ambient-one { width: 240px; height: 240px; top: 28%; right: 5%; background: #a20e2b; }
+.ambient-two { width: 200px; height: 200px; bottom: 2%; left: 25%; background: #5c101e; opacity: .1; }
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 540px;
+  padding: 26px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow-y: auto;
+  transition: background-color 140ms var(--ease-theme), border-color 140ms var(--ease-theme);
+}
+
+.brand { display: inline-flex; align-items: center; gap: 11px; width: max-content; max-width: 100%; color: var(--text); text-decoration: none; margin: 0 0 36px 6px; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  padding: 2px;
+  border: 1px solid rgba(235, 69, 89, .34);
+  border-radius: 11px;
+  background: #0a090c;
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 4px 16px rgba(172, 20, 43, .16);
+  overflow: hidden;
+}
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.brand-name { font-size: 13px; font-weight: 800; letter-spacing: .1em; white-space: nowrap; }
+.brand-name span { color: var(--accent-bright); margin-left: 4px; }
+
+.sidebar-label { padding: 0 11px; color: var(--muted-2); font-size: 9px; font-weight: 800; letter-spacing: .16em; margin-bottom: 12px; }
+
+.side-nav { display: flex; flex-direction: column; gap: 8px; }
+.nav-group { display: flex; flex-direction: column; }
+
+.nav-link {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 11px;
+  color: var(--text-soft);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  text-decoration: none;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, transform 140ms var(--ease-snappy);
+}
+
+/* Botões principais Home, Comandos e bots */
+.nav-home-link,
+.nav-group-toggle {
+  color: var(--text);
+  background: linear-gradient(100deg, rgba(213, 43, 63, .12), rgba(213, 43, 63, .04));
+  border-color: rgba(213, 43, 63, .22);
+}
+.nav-home-link:hover,
+.nav-group-toggle:hover {
+  background: linear-gradient(100deg, rgba(213, 43, 63, .18), rgba(213, 43, 63, .07));
+  border-color: rgba(213, 43, 63, .34);
+}
+.nav-home-link.active,
+.nav-group-toggle.active {
+  color: var(--text);
+  background: linear-gradient(100deg, rgba(213, 43, 63, .22), rgba(213, 43, 63, .08));
+  border-color: rgba(240, 68, 88, .42);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .05), 0 4px 14px rgba(172, 20, 43, .14);
+}
+
+/* Botão Premium (coroa) em Rosa Boost */
+.nav-premium-link {
+  color: var(--text);
+  background: linear-gradient(100deg, rgba(244, 127, 255, .15), rgba(244, 127, 255, .05));
+  border-color: rgba(244, 127, 255, .28);
+}
+.nav-premium-link:hover {
+  background: linear-gradient(100deg, rgba(244, 127, 255, .22), rgba(244, 127, 255, .08));
+  border-color: rgba(244, 127, 255, .44);
+}
+.nav-premium-link.active {
+  color: var(--text);
+  background: linear-gradient(100deg, rgba(244, 127, 255, .28), rgba(244, 127, 255, .1));
+  border-color: rgba(244, 127, 255, .6);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .08), 0 4px 16px rgba(244, 127, 255, .18);
+}
+.nav-crown-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: var(--premium);
+}
+
+.nav-nested-toggle {
+  margin-left: 10px;
+  width: calc(100% - 10px);
+  min-height: 38px;
+  font-size: 11.5px;
+  color: var(--text);
+  background: var(--glass);
+  border-color: var(--line-strong);
+}
+.nav-nested-toggle:hover {
+  background: var(--glass-strong);
+  border-color: rgba(213, 43, 63, .3);
+}
+.nav-nested-toggle.active {
+  background: linear-gradient(100deg, rgba(213, 43, 63, .18), rgba(213, 43, 63, .06));
+  border-color: rgba(240, 68, 88, .42);
+}
+
+.nav-home-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: var(--accent-bright);
+}
+
+.nav-bot-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(240, 68, 88, .35);
+  background: #0a090c;
+}
+.nav-nested-toggle.active .nav-bot-icon {
+  border-color: rgba(240, 68, 88, .55);
+  box-shadow: 0 0 10px rgba(213, 43, 63, .3);
+}
+
+.nav-chevron {
+  margin-left: auto;
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--text-soft) !important;
+  will-change: transform;
+  transition: transform 200ms var(--ease-snappy) !important;
+}
+.nav-group-toggle[aria-expanded='true'] .nav-chevron,
+.nav-nested-toggle[aria-expanded='true'] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.side-submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  will-change: grid-template-rows, opacity, transform;
+  transition:
+    grid-template-rows 200ms var(--ease-snappy),
+    opacity 150ms ease,
+    transform 200ms var(--ease-snappy);
+  pointer-events: none;
+}
+.side-submenu.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+.side-submenu-inner {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 0;
+  transition: padding-top 200ms var(--ease-snappy);
+}
+.side-submenu.open > .side-submenu-inner {
+  padding-top: 5px;
+}
+.side-submenu-inner.nested-groups {
+  gap: 6px;
+}
+.side-submenu.open > .side-submenu-inner.nested-groups {
+  padding-top: 6px;
+}
+
+.nav-link.sub-link {
+  margin-left: 22px;
+  width: calc(100% - 22px);
+  padding-left: 12px;
+  min-height: 35px;
+  font-size: 11px;
+  color: var(--text-soft);
+  background: var(--glass);
+  border-color: var(--line-strong);
+}
+.nav-link.sub-link:hover {
+  color: var(--text);
+  background: var(--glass-strong);
+  border-color: rgba(213, 43, 63, .3);
+}
+.nav-link.active-sub {
+  color: var(--text);
+  background: linear-gradient(100deg, rgba(213, 43, 63, .18), rgba(213, 43, 63, .06));
+  border-color: rgba(213, 43, 63, .38);
+}
+.nav-link.active-sub[data-tab="rbot-premium"] {
+  background: linear-gradient(100deg, rgba(244, 127, 255, .2), rgba(244, 127, 255, .06));
+  border-color: rgba(244, 127, 255, .45);
+}
+.nav-dot { width: 5px; height: 5px; border-radius: 50%; flex: 0 0 auto; background: var(--accent-bright); box-shadow: 0 0 8px rgba(240,68,88,.7); }
+.nav-dot-premium { background: var(--premium); box-shadow: 0 0 8px rgba(244, 127, 255, .85); }
+.nav-count { margin-left: auto; color: var(--muted); font: 10px 'DM Mono', monospace; }
+
+.sidebar-bottom { margin-top: auto; padding: 16px 10px 1px; border-top: 1px solid var(--line); }
+.sidebar-status { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 10px; }
+.sidebar-status > span:first-child { width: 6px; height: 6px; border-radius: 100%; background: var(--green); box-shadow: 0 0 8px color-mix(in srgb, var(--green), transparent 28%); }
+.sidebar-version { color: var(--muted-2); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.sidebar-version span { padding: 0 4px; color: var(--accent-bright); }
+
+.page-column { min-width: 0; width: 100%; display: flex; flex-direction: column; min-height: 100vh; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 70px;
+  padding: 0 clamp(16px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 140ms var(--ease-theme), border-color 140ms var(--ease-theme);
+}
+.breadcrumbs { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; min-width: 0; }
+.breadcrumbs svg { width: 13px; height: 13px; flex: 0 0 auto; color: var(--muted-2); }
+.breadcrumbs strong { color: var(--text-soft); font-weight: 600; white-space: nowrap; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+
+.lang-dropdown { position: relative; }
+.lang-trigger {
+  height: 36px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  color: var(--text-soft);
+  background: var(--glass);
+  cursor: pointer;
+  transition: transform 120ms ease, color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+.lang-trigger:hover,
+.lang-dropdown.open .lang-trigger {
+  background: var(--glass-strong);
+  border-color: rgba(213, 43, 63, .38);
+  color: var(--text);
+}
+.lang-trigger:active { transform: scale(.95); }
+.lang-code { font-size: 10px; font-weight: 800; letter-spacing: .04em; line-height: 1; }
+.lang-flag {
+  width: 16px;
+  height: 12px;
+  border-radius: 2.5px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
+}
+.lang-flag svg { width: 100%; height: 100%; display: block; }
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 156px;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  opacity: 0;
+  transform: translate3d(0, -6px, 0) scale(.97);
+  transform-origin: top right;
+  pointer-events: none;
+  will-change: opacity, transform;
+  transition: opacity 140ms ease, transform 160ms var(--ease-snappy);
+  z-index: 30;
+}
+.lang-dropdown.open .lang-menu {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+.lang-option {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.lang-option:hover {
+  background: var(--glass-strong);
+  color: var(--text);
+}
+.lang-option.active {
+  color: var(--text);
+  background: var(--accent-soft);
+  border-color: rgba(213, 43, 63, .24);
+}
+.lang-option-text { flex: 1; }
+.lang-option-tag { font: 700 9px 'DM Mono', monospace; color: var(--muted); }
+.lang-option.active .lang-option-tag { color: var(--accent-bright); }
+
+.theme-toggle {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  color: var(--text-soft);
+  background: var(--glass);
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease, transform 100ms ease;
+}
+.theme-toggle:hover { background: var(--glass-strong); border-color: rgba(213, 43, 63, .38); color: var(--accent-bright); }
+.theme-toggle:active { transform: scale(.9); }
+.theme-icon {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  will-change: transform, opacity;
+  transition: transform 140ms var(--ease-snappy), opacity 140ms var(--ease-snappy);
+}
+.theme-icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-icon-sun { opacity: 0; transform: rotate(-45deg) scale(.65); }
+:root[data-theme='light'] .theme-icon-moon { opacity: 0; transform: rotate(45deg) scale(.65); }
+:root[data-theme='light'] .theme-icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+
+.main-content {
+  width: min(100%, 1120px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 40px clamp(16px, 4vw, 64px) 32px;
+}
+
+/* ================= ABA HOME ================= */
+.home-view {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0 24px;
+  will-change: opacity, transform;
+  transition: opacity 150ms ease, transform 170ms var(--ease-snappy);
+}
+.home-view[hidden],
+.docs-view[hidden],
+.premium-view[hidden] {
+  display: none !important;
+}
+.home-view.tab-switching,
+.docs-view.tab-switching,
+.premium-view.tab-switching {
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+}
+
+.home-center-stack {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-avatar-frame {
+  width: 86px;
+  height: 86px;
+  padding: 4px;
+  margin-bottom: 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(235, 69, 89, .42);
+  background: #0a090c;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, .1),
+    0 12px 34px rgba(172, 20, 43, .28);
+  overflow: hidden;
+}
+.home-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 17px;
+  display: block;
+}
+
+.home-hero-title {
+  margin: 0 0 14px;
+  font-size: clamp(34px, 6.2vw, 62px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.home-title-shimmer {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(180deg, #d52b3f 0%, #7a101d 55%, #1c070b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(185, 20, 42, .32));
+}
+:root[data-theme='light'] .home-title-shimmer {
+  background: linear-gradient(180deg, #c91e34 0%, #680c17 58%, #110608 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.home-title-shimmer::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 195, 205, .28) 42%,
+    rgba(255, 255, 255, .92) 50%,
+    rgba(255, 195, 205, .28) 58%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: akatsukiTextSheen 2.8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes akatsukiTextSheen {
+  0% { background-position: 180% 0; }
+  100% { background-position: -180% 0; }
+}
+
+.home-hero-desc {
+  max-width: 470px;
+  margin: 0 0 30px;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.home-cta-group {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.home-cta-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.discord-bar-btn {
+  position: relative;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--discord-border);
+  background: var(--discord);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .22), 0 8px 22px rgba(88, 101, 242, .34);
+  overflow: hidden;
+  will-change: transform, box-shadow, background-color;
+  transition: transform 130ms var(--ease-snappy), background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.discord-bar-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, .22) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 360ms ease;
+  pointer-events: none;
+}
+
+.discord-bar-btn:hover {
+  background: var(--discord-hover);
+  border-color: #9aa2ff;
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .28), 0 12px 28px rgba(88, 101, 242, .48);
+}
+.discord-bar-btn:hover::after { transform: translateX(110%); }
+
+.discord-bar-btn:active,
+.discord-bar-btn.btn-clicked {
+  transform: scale(.96);
+  background: #3c45a5;
+  box-shadow: 0 0 0 4px rgba(88, 101, 242, .32), 0 4px 12px rgba(88, 101, 242, .4);
+}
+
+.discord-bar-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+.discord-bar-icon svg { width: 20px; height: 20px; display: block; }
+.discord-bar-label { flex: 1; text-align: center; padding-right: 6px; }
+.discord-bar-arrow { font-size: 13px; opacity: .85; transition: transform 140ms var(--ease-snappy); }
+.discord-bar-btn:hover .discord-bar-arrow { transform: translate(2px, -2px); }
+
+.home-cta-caption {
+  max-width: 400px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ================= ABA COMANDOS ================= */
+.docs-view,
+.premium-view {
+  will-change: opacity, transform;
+  transition: opacity 150ms ease, transform 170ms var(--ease-snappy);
+}
+.page-intro { margin-bottom: 36px; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--accent-bright); font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.eyebrow-line { width: 20px; height: 1px; background: var(--accent-bright); box-shadow: 0 0 8px rgba(240,68,88,.55); }
+.eyebrow-premium { color: var(--premium); }
+.eyebrow-premium .eyebrow-line { background: var(--premium); box-shadow: 0 0 8px rgba(244, 127, 255, .6); }
+
+.intro-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; }
+
+.hero-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+.hero-bot-badge {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5.5vw, 56px);
+  height: clamp(44px, 5.5vw, 56px);
+  flex: 0 0 auto;
+  padding: 3px;
+  border-radius: 15px;
+  border: 1px solid rgba(235, 69, 89, .35);
+  background: #0a090c;
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 8px 24px rgba(172, 20, 43, .22);
+  overflow: hidden;
+}
+.hero-bot-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 11px;
+  display: block;
+}
+
+.hero-crown-badge {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5.5vw, 56px);
+  height: clamp(44px, 5.5vw, 56px);
+  flex: 0 0 auto;
+  border-radius: 15px;
+  border: 1px solid rgba(244, 127, 255, .45);
+  background: var(--premium-soft);
+  color: var(--premium);
+  box-shadow: inset 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(244, 127, 255, .24);
+}
+.hero-crown-badge svg { width: 26px; height: 26px; }
+
+h1 { margin: 0; font-size: clamp(32px, 5vw, 54px); line-height: 1.05; letter-spacing: -.055em; font-weight: 800; }
+.title-period { color: var(--accent-bright); }
+.free-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid rgba(213,43,63,.24);
+  border-radius: 999px;
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  font: 700 9px 'DM Mono', monospace;
+  letter-spacing: .08em;
+}
+.free-badge.is-premium { color: var(--premium); background: var(--premium-soft); border-color: rgba(244, 127, 255, .4); }
+.free-sparkle { font-size: 12px; }
+
+.command-section {
+  will-change: opacity, transform;
+  transition: opacity 140ms ease, transform 160ms var(--ease-snappy);
+}
+.command-section.tab-switching { opacity: 0; transform: translate3d(0, 4px, 0); }
+
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line-strong); }
+.section-title-wrap { display: flex; align-items: center; gap: 12px; }
+.section-index { align-self: flex-start; margin-top: 2px; color: var(--accent-bright); font: 10px 'DM Mono', monospace; }
+.section-index.is-premium { color: var(--premium); }
+.section-title-wrap h2 { margin: 0; font-size: 15px; line-height: 1.4; letter-spacing: -.02em; }
+.section-title-wrap p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+.command-count { color: var(--muted); font: 10px 'DM Mono', monospace; white-space: nowrap; }
+
+.command-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 18px 0 14px; }
+.search-box { width: min(100%, 340px); height: 41px; display: flex; align-items: center; gap: 10px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--glass); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.search-box:focus-within { border-color: rgba(213,43,63,.65); box-shadow: 0 0 0 3px rgba(213,43,63,.08); }
+.search-box svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--muted); }
+.search-box input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 12px; }
+.search-box input::placeholder { color: var(--muted-2); }
+.search-box input::-webkit-search-cancel-button { cursor: pointer; }
+kbd { min-width: 19px; height: 20px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--muted); font: 10px 'DM Mono', monospace; }
+.toolbar-hint { color: var(--muted-2); font-size: 10px; }
+.command-list { display: flex; flex-direction: column; gap: 9px; }
+
+.command-separator {
+  display: flex;
+  align-items: center;
+  margin: 12px 0 6px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(213, 43, 63, .55), var(--line-strong) 45%, transparent);
+}
+
+.command-card {
+  position: relative;
+  min-height: 78px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: linear-gradient(110deg, var(--glass-strong), var(--glass));
+  transition: transform 160ms var(--ease-snappy), border-color 160ms ease;
+}
+.command-card.no-copy { grid-template-columns: minmax(0, 1fr); }
+.command-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; opacity: 0; background: linear-gradient(180deg, var(--accent-bright), transparent); transition: opacity 160ms ease; }
+.command-card.premium-card::before { background: linear-gradient(180deg, var(--premium), transparent); }
+.command-card:hover { transform: translateY(-1px); border-color: rgba(213,43,63,.3); }
+.command-card.premium-card:hover { border-color: rgba(244, 127, 255, .45); }
+.command-card:hover::before { opacity: 1; }
+.command-copy { min-width: 0; }
+.command-name { display: inline-block; margin: 0 0 6px; color: var(--text); font: 500 13px 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.02em; word-break: break-word; }
+.command-description { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.copy-button { min-width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--muted); background: var(--glass); cursor: pointer; transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease, transform 120ms ease; }
+.copy-button:hover { color: var(--text); border-color: rgba(213,43,63,.4); background: var(--accent-soft); }
+.command-card.premium-card .copy-button:hover { border-color: rgba(244, 127, 255, .5); background: var(--premium-soft); }
+.copy-button:active { transform: scale(.94); }
+.copy-button.copied { color: var(--green); border-color: color-mix(in srgb, var(--green), transparent 65%); background: color-mix(in srgb, var(--green) 9%, transparent); }
+.copy-button svg { width: 15px; height: 15px; }
+.copy-label { display: none; font-size: 10px; font-weight: 700; }
+
+/* ================= ABA PREMIUM (PLANOS) ================= */
+.premium-page-desc {
+  margin: 14px 0 0;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(145deg, var(--glass-strong), var(--glass));
+  overflow: hidden;
+  transition: transform 160ms var(--ease-snappy), border-color 160ms ease, box-shadow 160ms ease;
+}
+.plan-card:hover { transform: translateY(-2px); }
+
+.plan-card-free {
+  border-color: rgba(213, 43, 63, .36);
+  box-shadow: 0 10px 28px rgba(213, 43, 63, .08);
+}
+.plan-card-free::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-bright), rgba(213, 43, 63, .2));
+}
+
+.plan-card-premium {
+  border-color: rgba(244, 127, 255, .48);
+  box-shadow: 0 12px 34px rgba(244, 127, 255, .14);
+  background: linear-gradient(145deg, rgba(244, 127, 255, .1), var(--glass));
+}
+.plan-card-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--premium), rgba(244, 127, 255, .25));
+}
+
+.plan-card-header { margin-bottom: 20px; }
+.plan-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font: 700 9px 'DM Mono', monospace;
+  letter-spacing: .08em;
+  margin-bottom: 12px;
+}
+.plan-tier-badge svg { width: 12px; height: 12px; }
+.plan-tier-free {
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  border: 1px solid rgba(213, 43, 63, .3);
+}
+.plan-tier-premium {
+  color: var(--premium);
+  background: var(--premium-soft);
+  border: 1px solid rgba(244, 127, 255, .45);
+}
+.plan-card-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.plan-card-free .plan-card-header h2 { color: var(--accent-bright); }
+.plan-card-premium .plan-card-header h2 { color: var(--premium); }
+
+.plan-features-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.plan-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-soft);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.plan-feature-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.plan-feature-dot {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+}
+.plan-card-free .plan-feature-dot {
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  border: 1px solid rgba(213, 43, 63, .3);
+}
+.plan-card-premium .plan-feature-dot {
+  color: var(--premium);
+  background: var(--premium-soft);
+  border: 1px solid rgba(244, 127, 255, .4);
+}
+
+.empty-state { min-height: 170px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--muted); text-align: center; padding: 20px; }
+.empty-state:not([hidden]) { display: flex; }
+.empty-icon { color: var(--accent-bright); font-size: 24px; }
+.empty-state strong { color: var(--text-soft); font-size: 12px; }
+.empty-state > span:last-child { font-size: 10px; }
+
+.page-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 10px; }
+.docs-view + .page-footer,
+.premium-view + .page-footer { margin-top: 52px; }
+.footer-mark { display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 800; letter-spacing: .11em; }
+.footer-mark span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent-bright); }
+
+.toast { position: fixed; z-index: 40; right: 16px; bottom: 16px; max-width: calc(100vw - 32px); padding: 11px 15px; border: 1px solid rgba(213,43,63,.28); border-radius: 10px; color: var(--text); background: var(--surface-elevated); box-shadow: var(--shadow); font-size: 11px; opacity: 0; transform: translate3d(0, 8px, 0); pointer-events: none; transition: opacity 150ms ease, transform 170ms var(--ease-snappy); }
+.toast.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+@media (min-width: 1200px) { .copy-button { min-width: 35px; } .copy-label { display: inline; } }
+
+@media (max-width: 900px) {
+  .app-shell { display: flex; flex-direction: column; width: 100%; }
+  .sidebar {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+    padding: 14px 16px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .brand { margin: 0 0 12px 0; }
+  .brand-mark { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; padding: 2px; }
+  .brand-name { font-size: 12.5px; }
+  .sidebar-label, .sidebar-bottom { display: none; }
+
+  .side-nav { display: flex; flex-direction: column; gap: 7px; }
+  .nav-home-link, .nav-group-toggle, .nav-premium-link { min-height: 38px; padding: 0 10px; font-size: 11.5px; }
+  .nav-nested-toggle { margin-left: 8px; width: calc(100% - 8px); min-height: 36px; font-size: 11px; }
+  .nav-bot-icon { width: 18px; height: 18px; flex: 0 0 18px; border-radius: 5px; }
+  .nav-link.sub-link { width: calc(100% - 16px); margin-left: 16px; min-height: 34px; padding: 0 10px; font-size: 10.5px; }
+  .nav-count { font-size: 9.5px; margin-left: auto; }
+
+  .topbar { height: 54px; padding: 0 16px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .breadcrumbs { font-size: 10.5px; gap: 6px; }
+  .topbar-actions { gap: 8px; }
+  .lang-trigger, .theme-toggle { height: 34px; }
+  .lang-trigger { padding: 0 9px; }
+  .theme-toggle { width: 34px; }
+
+  .main-content { padding: 24px 16px 26px; }
+  .home-view { padding: 8px 0 20px; }
+  .home-avatar-frame { width: 74px; height: 74px; border-radius: 19px; margin-bottom: 16px; }
+  .home-avatar-img { border-radius: 14px; }
+  .home-hero-title { font-size: clamp(30px, 8.8vw, 44px); margin-bottom: 10px; }
+  .home-hero-desc { font-size: 12.5px; margin-bottom: 24px; }
+  .home-cta-group { gap: 15px; }
+  .discord-bar-btn { min-height: 46px; padding: 0 15px; font-size: 13px; border-radius: 12px; }
+  .home-cta-caption { font-size: 10.5px; }
+
+  .page-intro { margin-bottom: 24px; }
+  .intro-heading-row { align-items: center; gap: 10px; }
+  .hero-title-wrap { gap: 11px; }
+  .hero-bot-badge, .hero-crown-badge { width: 40px; height: 40px; border-radius: 12px; padding: 2px; }
+  .hero-bot-logo-img { border-radius: 9px; }
+  h1 { font-size: clamp(28px, 8.5vw, 38px); }
+  .free-badge { padding: 6px 9px; font-size: 8.5px; }
+
+  .plans-grid { grid-template-columns: 1fr; gap: 16px; }
+  .plan-card { padding: 20px 18px; }
+
+  .section-heading { align-items: flex-start; padding: 14px 0; }
+  .section-title-wrap h2 { font-size: 14px; }
+  .section-title-wrap p { font-size: 10.5px; }
+  .command-count { padding-top: 3px; font-size: 9.5px; }
+
+  .command-toolbar { align-items: stretch; flex-direction: column; gap: 8px; margin: 14px 0 12px; }
+  .search-box { width: 100%; max-width: 100%; height: 40px; }
+  .search-box input { font-size: 16px; }
+  kbd { display: none; }
+  .toolbar-hint { font-size: 10px; }
+
+  .command-card { min-height: 70px; gap: 12px; padding: 13px 13px; }
+  .command-name { font-size: 12.5px; }
+  .command-description { font-size: 10.5px; }
+  .copy-button { width: 34px; min-width: 34px; height: 34px; padding: 0; }
+  .page-footer { margin-top: 28px; font-size: 9.5px; }
+}
+
+@media (max-width: 380px) {
+  .intro-heading-row { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+    </style>
+  </head>
+  <body>
+    <div class="theme-light-layer" aria-hidden="true"></div>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação do docs">
+        <a class="brand" href="#home" data-home-trigger aria-label="AKATSUKI DOCS — início">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="https://i.postimg.cc/3JhJJL1S/Untitled-design-20261117-013051-0000.png" alt="Akatsuki Server Logo" class="brand-logo-img" decoding="sync" fetchpriority="high" />
+          </span>
+          <span class="brand-name">AKATSUKI<span>DOCS</span></span>
+        </a>
+
+        <div class="sidebar-label" data-i18n="sidebarLabel">DOCS</div>
+        <nav class="side-nav" aria-label="Seções">
+          <button class="nav-link nav-home-link active" id="homeNavBtn" type="button" data-home-trigger aria-current="page">
+            <svg class="nav-home-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7v9.5a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="homeNav">Home</span>
+          </button>
+
+          <div class="nav-group nav-group-commands">
+            <button class="nav-link nav-group-toggle" id="commandsMenuToggle" type="button" aria-expanded="false" aria-controls="commandsSubmenu">
+              <svg class="nav-home-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 9 3 3-3 3m5 0h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/></svg>
+              <span data-i18n="commandsNav">Comandos</span>
+              <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+
+            <div class="side-submenu" id="commandsSubmenu">
+              <div class="side-submenu-inner nested-groups">
+                <div class="nav-group nav-nested-group">
+                  <button class="nav-link nav-nested-toggle" id="rbotMenuToggle" type="button" aria-expanded="false" aria-controls="rbotSubmenu">
+                    <img src="https://i.postimg.cc/05Vnf44W/file-00000000d7dc71f59d69c0698e646d75(1).png" alt="" class="nav-bot-icon" aria-hidden="true" decoding="async" fetchpriority="high" />
+                    <span>A̷K̷A̷T̷ Security</span>
+                    <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+
+                  <div class="side-submenu" id="rbotSubmenu">
+                    <div class="side-submenu-inner">
+                      <a class="nav-link sub-link" href="#rbot-free" data-tab="rbot-free">
+                        <span class="nav-dot" aria-hidden="true"></span>
+                        <span data-i18n="freeNav">Comandos Free</span>
+                        <span class="nav-count" id="navCountRbotFree">23</span>
+                      </a>
+                      <a class="nav-link sub-link" href="#rbot-premium" data-tab="rbot-premium">
+                        <span class="nav-dot nav-dot-premium" aria-hidden="true"></span>
+                        <span data-i18n="premiumNav">Comandos Premium</span>
+                        <span class="nav-count" id="navCountRbotPremium">10</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nav-group nav-nested-group">
+                  <button class="nav-link nav-nested-toggle" id="sbotMenuToggle" type="button" aria-expanded="false" aria-controls="sbotSubmenu">
+                    <img src="https://i.postimg.cc/gJFSCBbX/20261215-210951-0000.png" alt="" class="nav-bot-icon" aria-hidden="true" decoding="async" fetchpriority="high" />
+                    <span>A̷K̷A̷T̷ Mangekyō</span>
+                    <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+
+                  <div class="side-submenu" id="sbotSubmenu">
+                    <div class="side-submenu-inner">
+                      <a class="nav-link sub-link" href="#sbot-free" data-tab="sbot-free">
+                        <span class="nav-dot" aria-hidden="true"></span>
+                        <span data-i18n="freeNav">Comandos Free</span>
+                        <span class="nav-count" id="navCountSbotFree">05</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nav-group nav-nested-group">
+                  <button class="nav-link nav-nested-toggle" id="systemMenuToggle" type="button" aria-expanded="false" aria-controls="systemSubmenu">
+                    <img src="https://i.postimg.cc/1XcrSkYC/Picsart-26-12-16-18-12-05-220.png" alt="" class="nav-bot-icon" aria-hidden="true" decoding="async" fetchpriority="high" />
+                    <span>AKAT System</span>
+                    <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+
+                  <div class="side-submenu" id="systemSubmenu">
+                    <div class="side-submenu-inner">
+                      <a class="nav-link sub-link" href="#system-free" data-tab="system-free">
+                        <span class="nav-dot" aria-hidden="true"></span>
+                        <span data-i18n="systemNav">Comandos</span>
+                        <span class="nav-count" id="navCountSystemFree">03</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="nav-link nav-premium-link" id="premiumNavBtn" type="button" data-premium-trigger>
+            <svg class="nav-crown-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span data-i18n="premiumTabNav">Premium</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-status" aria-hidden="true"><span></span><span data-i18n="docsStatus">Docs</span></div>
+          <div class="sidebar-version">AKATSUKI DOCS <span>·</span> 1.0</div>
+        </div>
+      </aside>
+
+      <div class="page-column" id="top">
+        <header class="topbar">
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <span data-i18n="breadcrumbDocs">Docs</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <strong id="breadcrumbBot">Home</strong>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="lang-dropdown" id="langDropdown">
+              <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma" title="Idioma">
+                <span class="lang-flag" id="currentLangFlag" aria-hidden="true"></span>
+                <span class="lang-code" id="currentLangCode">PT</span>
+              </button>
+              <div class="lang-menu" id="langMenu" role="listbox" aria-label="Selecionar idioma">
+                <button class="lang-option active" type="button" role="option" data-lang="pt" aria-selected="true">
+                  <span class="lang-flag" data-flag="pt" aria-hidden="true"></span>
+                  <span class="lang-option-text">Português</span>
+                  <span class="lang-option-tag">PT</span>
+                </button>
+                <button class="lang-option" type="button" role="option" data-lang="en" aria-selected="false">
+                  <span class="lang-flag" data-flag="en" aria-hidden="true"></span>
+                  <span class="lang-option-text">English</span>
+                  <span class="lang-option-tag">EN</span>
+                </button>
+                <button class="lang-option" type="button" role="option" data-lang="es" aria-selected="false">
+                  <span class="lang-flag" data-flag="es" aria-hidden="true"></span>
+                  <span class="lang-option-text">Español</span>
+                  <span class="lang-option-tag">ES</span>
+                </button>
+              </div>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="main-content" id="commands">
+          <!-- ABA HOME -->
+          <section class="home-view" id="homeView" aria-labelledby="homeHeroTitle">
+            <div class="home-center-stack">
+              <div class="home-avatar-frame" aria-hidden="true">
+                <img src="https://i.postimg.cc/3JhJJL1S/Untitled-design-20261117-013051-0000.png" alt="Akatsuki Docs Logo" class="home-avatar-img" decoding="sync" fetchpriority="high" />
+              </div>
+
+              <h1 class="home-hero-title" id="homeHeroTitle">
+                <span class="home-title-shimmer" data-text="AKATSUKI DOCS">AKATSUKI DOCS</span>
+              </h1>
+
+              <p class="home-hero-desc" data-i18n="homeDescription">
+                Central oficial de documentação, links de convite e comandos dos bots da comunidade Akatsuki.
+              </p>
+
+              <div class="home-cta-group">
+                <div class="home-cta-item">
+                  <a class="discord-bar-btn" href="https://linktr.ee/AkatCommunity" target="_blank" rel="noopener noreferrer">
+                    <span class="discord-bar-icon" aria-hidden="true">
+                      <svg viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+                    </span>
+                    <span class="discord-bar-label">ADD AKAT A̷K̷A̷T̷ Security</span>
+                    <span class="discord-bar-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <p class="home-cta-caption" data-i18n="ctaCaptionRbot">Adicione o A̷K̷A̷T̷ Security ao seu servidor ou abra a aba A̷K̷A̷T̷ Security em Comandos no menu para ver todos os comandos Free e Premium.</p>
+                </div>
+
+                <div class="home-cta-item">
+                  <a class="discord-bar-btn" href="https://discord.com/oauth2/authorize?client_id=1573073475650719847" target="_blank" rel="noopener noreferrer">
+                    <span class="discord-bar-icon" aria-hidden="true">
+                      <svg viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+                    </span>
+                    <span class="discord-bar-label">ADD A̷K̷A̷T̷ Mangekyō</span>
+                    <span class="discord-bar-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <p class="home-cta-caption" data-i18n="ctaCaptionSbot">Convide o A̷K̷A̷T̷ Mangekyō para seu servidor ou clique na aba A̷K̷A̷T̷ Mangekyō em Comandos no menu para conferir o painel /setup e os comandos.</p>
+                </div>
+
+                <div class="home-cta-item">
+                  <a class="discord-bar-btn" href="https://discord.gg/CpvaQuncv4" target="_blank" rel="noopener noreferrer">
+                    <span class="discord-bar-icon" aria-hidden="true">
+                      <svg viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+                    </span>
+                    <span class="discord-bar-label" data-i18n="officialServerBtn">Servidor Oficial</span>
+                    <span class="discord-bar-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <p class="home-cta-caption" data-i18n="ctaCaptionServer">Entre no nosso servidor oficial do Discord para suporte, novidades, atualizações e acesso aos comandos.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ABA COMANDOS (A̷K̷A̷T̷ Security / A̷K̷A̷T̷ Mangekyō / AKAT System) -->
+          <div class="docs-view" id="docsView" hidden>
+            <section class="page-intro" aria-labelledby="pageTitle">
+              <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">LISTA DE COMANDOS</span></div>
+              <div class="intro-heading-row">
+                <div class="hero-title-wrap">
+                  <span class="hero-bot-badge" aria-hidden="true">
+                    <img id="heroBotLogo" src="https://i.postimg.cc/05Vnf44W/file-00000000d7dc71f59d69c0698e646d75(1).png" alt="A̷K̷A̷T̷ Security Logo" class="hero-bot-logo-img" decoding="async" fetchpriority="high" />
+                  </span>
+                  <h1 id="pageTitle"><span id="mainHeroTitle">A̷K̷A̷T̷ Security</span></h1>
+                </div>
+                <div class="free-badge" id="tierBadge">
+                  <span class="free-sparkle" id="tierSparkle" aria-hidden="true">✳</span>
+                  <span id="tierBadgeText" data-i18n="freeBadge">FREE TIER</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="command-section" id="sectionContainer" aria-labelledby="sectionHeadingTitle">
+              <div class="section-heading">
+                <div class="section-title-wrap">
+                  <span class="section-index" id="sectionIndex">01</span>
+                  <div>
+                    <h2 id="sectionHeadingTitle" data-i18n="freeHeading">Comandos Free</h2>
+                    <p id="sectionHeadingDesc" data-i18n="freeDescription">Comandos disponíveis para todos.</p>
+                  </div>
+                </div>
+                <span class="command-count" id="commandCount" aria-live="polite">23 comandos</span>
+              </div>
+
+              <div class="command-toolbar">
+                <label class="search-box" for="commandSearch">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7" /><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                  <input id="commandSearch" type="search" autocomplete="off" placeholder="Buscar comandos..." />
+                  <kbd>/</kbd>
+                </label>
+                <span class="toolbar-hint" id="toolbarHint" data-i18n="toolbarHint">Selecione um comando para copiar</span>
+              </div>
+
+              <div class="command-list" id="commandList" aria-live="polite" aria-busy="true"></div>
+              <div class="empty-state" id="emptyState" hidden>
+                <span class="empty-icon" aria-hidden="true">⌕</span>
+                <strong data-i18n="emptyTitle">Nenhum comando encontrado</strong>
+                <span data-i18n="emptyCopy">Tente buscar por outro termo.</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- ABA PREMIUM -->
+          <section class="premium-view" id="premiumView" hidden aria-labelledby="premiumPageTitle">
+            <section class="page-intro">
+              <div class="eyebrow eyebrow-premium"><span class="eyebrow-line"></span><span data-i18n="premiumEyebrow">PLANOS &amp; BENEFÍCIOS</span></div>
+              <div class="intro-heading-row">
+                <div class="hero-title-wrap">
+                  <span class="hero-crown-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                  <h1 id="premiumPageTitle" data-i18n="premiumTabNav">Premium</h1>
+                </div>
+
+              </div>
+              <p class="premium-page-desc" data-i18n="premiumPageDesc">Compare o que está disponível no nível grátis e no nível premium.</p>
+            </section>
+
+            <div class="plans-grid">
+              <article class="plan-card plan-card-free">
+                <div class="plan-card-header">
+                  <span class="plan-tier-badge plan-tier-free" data-i18n="freeTierLabel">NIVEL GRÁTIS</span>
+                  <h2 data-i18n="freeTierTitle">Nível Grátis</h2>
+                </div>
+                <ul class="plan-features-list" id="freePlanList"></ul>
+              </article>
+
+              <article class="plan-card plan-card-premium">
+                <div class="plan-card-header">
+                  <span class="plan-tier-badge plan-tier-premium">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span data-i18n="premiumTierLabel">NIVEL PREMIUM</span>
+                  </span>
+                  <h2 data-i18n="premiumTierTitle">Nível Premium</h2>
+                </div>
+                <ul class="plan-features-list" id="premiumPlanList"></ul>
+              </article>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <span data-i18n="footer">Feito para o nosso servidor do discord e para os membros.</span>
+            <span class="footer-mark"><span></span> AKATSUKI DOCS</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+const BOT_ICONS = {
+  brand: 'https://i.postimg.cc/3JhJJL1S/Untitled-design-20261117-013051-0000.png',
+  rbot: 'https://i.postimg.cc/05Vnf44W/file-00000000d7dc71f59d69c0698e646d75(1).png',
+  sbot: 'https://i.postimg.cc/gJFSCBbX/20261215-210951-0000.png',
+  system: 'https://i.postimg.cc/1XcrSkYC/Picsart-26-12-16-18-12-05-220.png'
+};
+
+Object.values(BOT_ICONS).forEach((url) => {
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+  if (img.decode) img.decode().catch(() => {});
+});
+
+const flagSvgs = {
+  pt: '<svg viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" fill="#009b3a"/><polygon points="12,2.2 21.6,9 12,15.8 2.4,9" fill="#fedf00"/><circle cx="12" cy="9" r="3.6" fill="#002776"/><path d="M8.6 8.3c2.2-.8 4.8-.6 6.8.7" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>',
+  en: '<svg viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" fill="#b22234"/><path d="M0 2.6h24M0 5.4h24M0 8.2h24M0 11h24M0 13.8h24M0 16.6h24" stroke="#fff" stroke-width="1.35"/><rect width="10.5" height="9.8" fill="#3c3b6e"/><circle cx="2.6" cy="2.5" r=".55" fill="#fff"/><circle cx="5.2" cy="2.5" r=".55" fill="#fff"/><circle cx="7.8" cy="2.5" r=".55" fill="#fff"/><circle cx="3.9" cy="4.9" r=".55" fill="#fff"/><circle cx="6.5" cy="4.9" r=".55" fill="#fff"/><circle cx="2.6" cy="7.3" r=".55" fill="#fff"/><circle cx="5.2" cy="7.3" r=".55" fill="#fff"/><circle cx="7.8" cy="7.3" r=".55" fill="#fff"/></svg>',
+  es: '<svg viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" fill="#aa151b"/><rect y="4.5" width="24" height="9" fill="#f1bf00"/><circle cx="7.2" cy="9" r="1.6" fill="#aa151b"/></svg>'
+};
+
+const translations = {
+  pt: {
+    sidebarLabel: 'DOCS',
+    homeNav: 'Home',
+    commandsNav: 'Comandos',
+    systemNav: 'Comandos',
+    premiumTabNav: 'Premium',
+    freeNav: 'Comandos Free',
+    premiumNav: 'Comandos Premium',
+    docsStatus: 'Docs',
+    breadcrumbDocs: 'Docs',
+    themeDark: 'Mudar para tema claro',
+    themeLight: 'Mudar para tema escuro',
+    homeDescription: 'Central oficial de documentação, links de convite e comandos dos bots da comunidade Akatsuki.',
+    officialServerBtn: 'Servidor Oficial',
+    ctaCaptionRbot: 'Adicione o A̷K̷A̷T̷ Security ao seu servidor ou abra a aba A̷K̷A̷T̷ Security em Comandos no menu para ver todos os comandos Free e Premium.',
+    ctaCaptionSbot: 'Convide o A̷K̷A̷T̷ Mangekyō para seu servidor ou clique na aba A̷K̷A̷T̷ Mangekyō em Comandos no menu para conferir o painel /setup e os comandos.',
+    ctaCaptionServer: 'Entre no nosso servidor oficial do Discord para suporte, novidades, atualizações e acesso aos comandos.',
+    eyebrow: 'LISTA DE COMANDOS',
+    premiumEyebrow: 'PLANOS & BENEFÍCIOS',
+    premiumPageDesc: 'Compare o que está disponível no nível grátis e no nível premium.',
+    freeTierLabel: 'NIVEL GRÁTIS',
+    freeTierTitle: 'Nível Grátis',
+    premiumTierLabel: 'NIVEL PREMIUM',
+    premiumTierTitle: 'Nível Premium',
+    freeFeatures: [
+      'Raid bot muito rápido',
+      'Comandos Free (23)'
+    ],
+    premiumFeatures: [
+      'Comandos Vip (10)',
+      'Spam Personalizado ?spam.custom',
+      'Auto Nuke pessoal',
+      'Bypass contra bots Anti-nuke',
+      'Cooldown reduzido para 5s.',
+      'Cargo exclusivo no servidor',
+      'Permissão para enviar fotos/gifs no chat do servidor',
+      'Proteção de servidores',
+      'Recuperação de servidores'
+    ],
+    freeBadge: 'FREE TIER',
+    premiumBadge: 'PREMIUM TIER',
+    freeHeading: 'Comandos Free',
+    freeDescription: 'Comandos disponíveis para todos.',
+    premiumHeading: 'Comandos Premium',
+    premiumDescription: 'Comandos exclusivos para usuários Premium.',
+    sbotFreeDescription: 'Comandos e botões do painel interativo do A̷K̷A̷T̷ Mangekyō.',
+    systemDescription: 'Comandos de backup, restauração e proteção do servidor.',
+    commandCount: (n) => `${String(n).padStart(2, '0')} ${n === 1 ? 'comando' : 'comandos'}`,
+    searchPlaceholder: 'Buscar comandos...',
+    toolbarHint: 'Selecione um comando para copiar',
+    toolbarHintSbot: 'Use /setup no Discord para abrir os botões do A̷K̷A̷T̷ Mangekyō',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    copiedToast: 'Comando copiado para a área de transferência.',
+    copyFailed: 'Não foi possível copiar. Selecione o comando manualmente.',
+    emptyTitle: 'Nenhum comando encontrado',
+    emptyCopy: 'Tente buscar por outro termo.',
+    footer: 'Feito para o nosso servidor do discord e para os membros.',
+    copyLabel: (cmd) => `Copiar ${cmd}`,
+    tabs: {
+      'rbot-free': [
+        { name: '?nuke', description: 'Destroi o servidor completamente.' },
+        { name: '?raid', description: 'Manda spam de mensagens em todos os canais.' },
+        { name: '?auto.nuke [on/off]', description: 'Ativa/desativa nuke automático ao adicionar o bot.' },
+        { type: 'separator' },
+        { name: '?create.roles', description: 'Cria 50 cargos no servidor.' },
+        { name: '?delete.roles', description: 'Deleta todos os cargos do servidor.' },
+        { name: '?adm.all', description: 'Cria cargo ADM e adiciona a todos os membros.' },
+        { name: '?kick.all', description: 'Expulsa todos os membros do servidor.' },
+        { name: '?ban.all', description: 'Bane todos os membros do servidor.' },
+        { name: '?create.emojis', description: 'Cria emojis até o limite do servidor.' },
+        { name: '?delete.emojis', description: 'Deleta todos os emojis do servidor.' },
+        { name: '?create.sticker', description: 'Cria stickers até o limite do servidor.' },
+        { name: '?delete.sticker', description: 'Deleta todos os stickers do servidor.' },
+        { name: '?spam.webhooks', description: 'Spam de mensagens via 3 webhooks no canal atual.' },
+        { name: '?delete.webhooks', description: 'Deleta todos os webhooks do servidor.' },
+        { name: '?kick.voice', description: 'Expulsa todos os membros dos canais de voz.' },
+        { name: '?move.voice', description: 'Move membros aleatoriamente entre calls por 30s.' },
+        { name: '?move.channels', description: 'Move os canais do servidor aleatoriamente por 30s.' },
+        { name: '?nsfw.channel', description: 'Coloca todos os canais com restrição de idade (NSFW).' },
+        { name: '?un.nsfw', description: 'Remove a restrição de idade (NSFW) de todos os canais.' },
+        { type: 'separator' },
+        { name: '?disable.community', description: 'Desativa a Comunidade do servidor.' },
+        { name: '?leaderboard', description: 'Ranking global de quem mais adicionou o bot (top 20).' },
+        { name: '?status', description: 'Mostra o status do servidor.' },
+        { name: '?invite', description: 'Link para adicionar o bot ao seu servidor.' }
+      ],
+      'rbot-premium': [
+        { name: '?spam.custom', description: 'Spam / Flood Personalizado (abre um painel interativo).' },
+        { name: '?nick.all [nickname]', description: 'Renomeia o apelido de todo mundo do servidor.' },
+        { name: '?ghostping', description: 'Menção fantasma em todos os canais com @everyone.' },
+        { name: '?lock.channel', description: 'Tranca todos os canais do servidor (apenas leitura).' },
+        { name: '?edit.channel [name]', description: 'Edita o nome de todos os canais do servidor.' },
+        { name: '?thread.spam [nome] [qtd]', description: 'Cria vários tópicos (threads) em canais de texto e envia mensagens neles.' },
+        { name: '?purge.all', description: 'Apaga mensagens recentes em massa nos canais de texto do servidor.' },
+        { name: '?slowmode [segundos]', description: 'Define o modo lento em todos os canais de texto do servidor.' },
+        { name: '?delete.channel', description: 'Exclui todos os canais do servidor.' },
+        { name: '?create.channel [name]', description: 'Cria 100 canais com o nome escolhido.' }
+      ],
+      'sbot-free': [
+        { name: '/setup', description: 'Painel para você selecionar um Comando.', copyable: true },
+        { name: 'SPAM', description: 'Envia uma mensagem de spam 5 vezes a cada clique no botão.', copyable: false },
+        { name: 'BUG CHAT', description: 'Envia uma mensagem bugada com monte de espaços enormes 5 vezes a cada clique no botão.', copyable: false },
+        { name: 'EMOJI SPAM', description: 'Envia uma mensagem de spam muitos emojis 5 vezes a cada clique no botão.', copyable: false },
+        { name: 'GHOSTPING', description: 'Selecione um usuário para o bot marcar ele e apagar bem rápido, 1 vez a cada clique no botão.', copyable: false }
+      ],
+      'system-free': [
+        { name: '/backup', description: 'Salva o servidor ao mandar.', copyable: true },
+        { name: '/restaurar', description: 'Recupera o servidor.', copyable: true },
+        { name: '/setup', description: 'Abre um painel para configurar a proteção do servidor', copyable: true }
+      ]
+    }
+  },
+  en: {
+    sidebarLabel: 'DOCS',
+    homeNav: 'Home',
+    commandsNav: 'Commands',
+    systemNav: 'Commands',
+    premiumTabNav: 'Premium',
+    freeNav: 'Free Commands',
+    premiumNav: 'Premium Commands',
+    docsStatus: 'Docs',
+    breadcrumbDocs: 'Docs',
+    themeDark: 'Switch to light theme',
+    themeLight: 'Switch to dark theme',
+    homeDescription: 'Official documentation hub, invite links, and commands for Akatsuki community bots.',
+    officialServerBtn: 'Official Server',
+    ctaCaptionRbot: 'Add A̷K̷A̷T̷ Security to your server or open A̷K̷A̷T̷ Security under Commands in the menu to see all Free and Premium commands.',
+    ctaCaptionSbot: 'Invite A̷K̷A̷T̷ Mangekyō to your server or click A̷K̷A̷T̷ Mangekyō under Commands in the menu to view the /setup panel and commands.',
+    ctaCaptionServer: 'Join our official Discord server for support, updates, announcements, and command access.',
+    eyebrow: 'COMMAND LIST',
+    premiumEyebrow: 'PLANS & BENEFITS',
+    premiumPageDesc: 'Compare what is available in the free tier and the premium tier.',
+    freeTierLabel: 'FREE TIER',
+    freeTierTitle: 'Free Tier',
+    premiumTierLabel: 'PREMIUM TIER',
+    premiumTierTitle: 'Premium Tier',
+    freeFeatures: [
+      'Very fast raid bot',
+      'Free Commands (23)'
+    ],
+    premiumFeatures: [
+      'VIP Commands (10)',
+      'Custom Spam ?spam.custom',
+      'Personal Auto Nuke',
+      'Bypass against Anti-nuke bots',
+      'Cooldown reduced to 5s.',
+      'Exclusive role in the server',
+      'Permission to send photos/gifs in server chat',
+      'Server protection',
+      'Server recovery'
+    ],
+    freeBadge: 'FREE TIER',
+    premiumBadge: 'PREMIUM TIER',
+    freeHeading: 'Free Commands',
+    freeDescription: 'Commands available to everyone.',
+    premiumHeading: 'Premium Commands',
+    premiumDescription: 'Exclusive commands for Premium users.',
+    sbotFreeDescription: 'Commands and interactive panel buttons for A̷K̷A̷T̷ Mangekyō.',
+    systemDescription: 'Backup, restore, and server protection commands.',
+    commandCount: (n) => `${String(n).padStart(2, '0')} ${n === 1 ? 'command' : 'commands'}`,
+    searchPlaceholder: 'Search commands...',
+    toolbarHint: 'Select a command to copy',
+    toolbarHintSbot: 'Use /setup on Discord to open A̷K̷A̷T̷ Mangekyō buttons',
+    copy: 'Copy',
+    copied: 'Copied',
+    copiedToast: 'Command copied to clipboard.',
+    copyFailed: 'Could not copy. Please select the command manually.',
+    emptyTitle: 'No commands found',
+    emptyCopy: 'Try searching for another term.',
+    footer: 'Made for our Discord server and its members.',
+    copyLabel: (cmd) => `Copy ${cmd}`,
+    tabs: {
+      'rbot-free': [
+        { name: '?nuke', description: 'Completely destroys the server.' },
+        { name: '?raid', description: 'Sends message spam across all channels.' },
+        { name: '?auto.nuke [on/off]', description: 'Enables/disables automatic nuke when the bot is added.' },
+        { type: 'separator' },
+        { name: '?create.roles', description: 'Creates 50 roles on the server.' },
+        { name: '?delete.roles', description: 'Deletes all roles on the server.' },
+        { name: '?adm.all', description: 'Creates an ADM role and assigns it to all members.' },
+        { name: '?kick.all', description: 'Kicks all members from the server.' },
+        { name: '?ban.all', description: 'Bans all members from the server.' },
+        { name: '?create.emojis', description: 'Creates emojis up to the server limit.' },
+        { name: '?delete.emojis', description: 'Deletes all emojis from the server.' },
+        { name: '?create.sticker', description: 'Creates stickers up to the server limit.' },
+        { name: '?delete.sticker', description: 'Deletes all stickers from the server.' },
+        { name: '?spam.webhooks', description: 'Spams messages via 3 webhooks in the current channel.' },
+        { name: '?delete.webhooks', description: 'Deletes all webhooks on the server.' },
+        { name: '?kick.voice', description: 'Disconnects all members from voice channels.' },
+        { name: '?move.voice', description: 'Randomly moves members between voice channels for 30s.' },
+        { name: '?move.channels', description: 'Randomly moves server channels for 30s.' },
+        { name: '?nsfw.channel', description: 'Sets age restriction (NSFW) on all channels.' },
+        { name: '?un.nsfw', description: 'Removes age restriction (NSFW) from all channels.' },
+        { type: 'separator' },
+        { name: '?disable.community', description: 'Disables Server Community.' },
+        { name: '?leaderboard', description: 'Global ranking of top 20 users who added the bot.' },
+        { name: '?status', description: 'Shows the server status.' },
+        { name: '?invite', description: 'Link to add the bot to your server.' }
+      ],
+      'rbot-premium': [
+        { name: '?spam.custom', description: 'Custom Spam / Flood (opens an interactive panel).' },
+        { name: '?nick.all [nickname]', description: 'Renames the nickname of everyone on the server.' },
+        { name: '?ghostping', description: 'Ghost mention across all channels with @everyone.' },
+        { name: '?lock.channel', description: 'Locks all server channels (read-only).' },
+        { name: '?edit.channel [name]', description: 'Edits the name of all channels on the server.' },
+        { name: '?thread.spam [nome] [qtd]', description: 'Creates multiple threads in text channels and sends messages in them.' },
+        { name: '?purge.all', description: 'Bulk deletes recent messages across all server text channels.' },
+        { name: '?slowmode [segundos]', description: 'Sets slowmode across all text channels on the server.' },
+        { name: '?delete.channel', description: 'Deletes all channels on the server.' },
+        { name: '?create.channel [name]', description: 'Creates 100 channels with the chosen name.' }
+      ],
+      'sbot-free': [
+        { name: '/setup', description: 'Panel for you to select a Command.', copyable: true },
+        { name: 'SPAM', description: 'Sends a spam message 5 times each time the button is clicked.', copyable: false },
+        { name: 'BUG CHAT', description: 'Sends a glitched message with huge spaces 5 times each time the button is clicked.', copyable: false },
+        { name: 'EMOJI SPAM', description: 'Sends a spam message full of emojis 5 times each time the button is clicked.', copyable: false },
+        { name: 'GHOSTPING', description: 'Select a user for the bot to mention and delete very fast, once per button click.', copyable: false }
+      ],
+      'system-free': [
+        { name: '/backup', description: 'Saves the server when sent.', copyable: true },
+        { name: '/restaurar', description: 'Recovers the server.', copyable: true },
+        { name: '/setup', description: 'Opens a panel to configure server protection', copyable: true }
+      ]
+    }
+  },
+  es: {
+    sidebarLabel: 'DOCS',
+    homeNav: 'Home',
+    commandsNav: 'Comandos',
+    systemNav: 'Comandos',
+    premiumTabNav: 'Premium',
+    freeNav: 'Comandos Free',
+    premiumNav: 'Comandos Premium',
+    docsStatus: 'Docs',
+    breadcrumbDocs: 'Docs',
+    themeDark: 'Cambiar al tema claro',
+    themeLight: 'Cambiar al tema oscuro',
+    homeDescription: 'Central oficial de documentación, enlaces de invitación y comandos de los bots de la comunidad Akatsuki.',
+    officialServerBtn: 'Servidor Oficial',
+    ctaCaptionRbot: 'Añade A̷K̷A̷T̷ Security a tu servidor o abre A̷K̷A̷T̷ Security en Comandos en el menú para ver todos los comandos Free y Premium.',
+    ctaCaptionSbot: 'Invita A̷K̷A̷T̷ Mangekyō a tu servidor o haz clic en A̷K̷A̷T̷ Mangekyō en Comandos en el menú para ver el panel /setup y los comandos.',
+    ctaCaptionServer: 'Únete a nuestro servidor oficial de Discord para soporte, novedades, actualizaciones y acceso a comandos.',
+    eyebrow: 'LISTA DE COMANDOS',
+    premiumEyebrow: 'PLANES & BENEFICIOS',
+    premiumPageDesc: 'Compara lo que está disponible en el nivel gratis y en el nivel premium.',
+    freeTierLabel: 'NIVEL GRATIS',
+    freeTierTitle: 'Nivel Gratis',
+    premiumTierLabel: 'NIVEL PREMIUM',
+    premiumTierTitle: 'Nivel Premium',
+    freeFeatures: [
+      'Raid bot muy rápido',
+      'Comandos Free (23)'
+    ],
+    premiumFeatures: [
+      'Comandos Vip (10)',
+      'Spam Personalizado ?spam.custom',
+      'Auto Nuke personal',
+      'Bypass contra bots Anti-nuke',
+      'Cooldown reducido a 5s.',
+      'Rol exclusivo en el servidor',
+      'Permiso para enviar fotos/gifs en el chat del servidor',
+      'Protección de servidores',
+      'Recuperación de servidores'
+    ],
+    freeBadge: 'FREE TIER',
+    premiumBadge: 'PREMIUM TIER',
+    freeHeading: 'Comandos Free',
+    freeDescription: 'Comandos disponibles para todos.',
+    premiumHeading: 'Comandos Premium',
+    premiumDescription: 'Comandos exclusivos para usuarios Premium.',
+    sbotFreeDescription: 'Comandos y botones del panel interactivo de A̷K̷A̷T̷ Mangekyō.',
+    systemDescription: 'Comandos de copia de seguridad, restauración y protección del servidor.',
+    commandCount: (n) => `${String(n).padStart(2, '0')} ${n === 1 ? 'comando' : 'comandos'}`,
+    searchPlaceholder: 'Buscar comandos...',
+    toolbarHint: 'Selecciona un comando para copiar',
+    toolbarHintSbot: 'Usa /setup en Discord para abrir los botones de A̷K̷A̷T̷ Mangekyō',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    copiedToast: 'Comando copiado al portapapeles.',
+    copyFailed: 'No se pudo copiar. Selecciona el comando manualmente.',
+    emptyTitle: 'No se encontraron comandos',
+    emptyCopy: 'Prueba con otro término.',
+    footer: 'Hecho para nuestro servidor de Discord y para los miembros.',
+    copyLabel: (cmd) => `Copiar ${cmd}`,
+    tabs: {
+      'rbot-free': [
+        { name: '?nuke', description: 'Destruye el servidor por completo.' },
+        { name: '?raid', description: 'Envía spam de mensajes en todos los canales.' },
+        { name: '?auto.nuke [on/off]', description: 'Activa/desactiva el nuke automático al añadir el bot.' },
+        { type: 'separator' },
+        { name: '?create.roles', description: 'Crea 50 roles en el servidor.' },
+        { name: '?delete.roles', description: 'Elimina todos los roles del servidor.' },
+        { name: '?adm.all', description: 'Crea un rol ADM y se lo asigna a todos los miembros.' },
+        { name: '?kick.all', description: 'Expulsa a todos los miembros del servidor.' },
+        { name: '?ban.all', description: 'Banea a todos los miembros del servidor.' },
+        { name: '?create.emojis', description: 'Crea emojis hasta el límite del servidor.' },
+        { name: '?delete.emojis', description: 'Elimina todos los emojis del servidor.' },
+        { name: '?create.sticker', description: 'Crea stickers hasta el límite del servidor.' },
+        { name: '?delete.sticker', description: 'Elimina todos los stickers del servidor.' },
+        { name: '?spam.webhooks', description: 'Spam de mensajes mediante 3 webhooks en el canal actual.' },
+        { name: '?delete.webhooks', description: 'Elimina todos los webhooks del servidor.' },
+        { name: '?kick.voice', description: 'Expulsa a todos los miembros de los canales de voz.' },
+        { name: '?move.voice', description: 'Mueve miembros aleatoriamente entre canales de voz por 30s.' },
+        { name: '?move.channels', description: 'Mueve los canales del servidor aleatoriamente por 30s.' },
+        { name: '?nsfw.channel', description: 'Pone restricción de edad (NSFW) en todos los canales.' },
+        { name: '?un.nsfw', description: 'Quita la restricción de edad (NSFW) de todos los canales.' },
+        { type: 'separator' },
+        { name: '?disable.community', description: 'Desactiva la Comunidad del servidor.' },
+        { name: '?leaderboard', description: 'Clasificación global de quienes más añadieron el bot (top 20).' },
+        { name: '?status', description: 'Muestra el estado del servidor.' },
+        { name: '?invite', description: 'Enlace para añadir el bot a tu servidor.' }
+      ],
+      'rbot-premium': [
+        { name: '?spam.custom', description: 'Spam / Flood Personalizado (abre un panel interactivo).' },
+        { name: '?nick.all [nickname]', description: 'Cambia el apodo de todos en el servidor.' },
+        { name: '?ghostping', description: 'Mención fantasma en todos los canales con @everyone.' },
+        { name: '?lock.channel', description: 'Bloquea todos los canales del servidor (solo lectura).' },
+        { name: '?edit.channel [name]', description: 'Edita el nombre de todos los canales del servidor.' },
+        { name: '?thread.spam [nome] [qtd]', description: 'Crea varios hilos (threads) en canales de texto y envía mensajes en ellos.' },
+        { name: '?purge.all', description: 'Borra mensajes recientes de forma masiva en los canales de texto.' },
+        { name: '?slowmode [segundos]', description: 'Establece el modo lento en todos los canales de texto del servidor.' },
+        { name: '?delete.channel', description: 'Elimina todos los canales del servidor.' },
+        { name: '?create.channel [name]', description: 'Crea 100 canales con el nombre elegido.' }
+      ],
+      'sbot-free': [
+        { name: '/setup', description: 'Panel para que selecciones un Comando.', copyable: true },
+        { name: 'SPAM', description: 'Envía un mensaje de spam 5 veces cada vez que haces clic en el botón.', copyable: false },
+        { name: 'BUG CHAT', description: 'Envía un mensaje bugueado con muchos espacios enormes 5 veces cada vez que haces clic en el botón.', copyable: false },
+        { name: 'EMOJI SPAM', description: 'Envía un mensaje de spam con muchos emojis 5 veces cada vez que haces clic en el botón.', copyable: false },
+        { name: 'GHOSTPING', description: 'Selecciona un usuario para que el bot lo mencione y lo borre muy rápido, 1 vez por clic.', copyable: false }
+      ],
+      'system-free': [
+        { name: '/backup', description: 'Guarda el servidor al enviar.', copyable: true },
+        { name: '/restaurar', description: 'Recupera el servidor.', copyable: true },
+        { name: '/setup', description: 'Abre un panel para configurar la protección del servidor', copyable: true }
+      ]
+    }
+  }
+};
+
+const root = document.documentElement;
+const homeView = document.getElementById('homeView');
+const docsView = document.getElementById('docsView');
+const premiumView = document.getElementById('premiumView');
+const homeNavBtn = document.getElementById('homeNavBtn');
+const premiumNavBtn = document.getElementById('premiumNavBtn');
+const homeTriggers = document.querySelectorAll('[data-home-trigger]');
+const premiumTriggers = document.querySelectorAll('[data-premium-trigger]');
+
+const commandList = document.getElementById('commandList');
+const commandSearch = document.getElementById('commandSearch');
+const themeToggle = document.getElementById('themeToggle');
+const emptyState = document.getElementById('emptyState');
+const commandCount = document.getElementById('commandCount');
+const navCountRbotFree = document.getElementById('navCountRbotFree');
+const navCountRbotPremium = document.getElementById('navCountRbotPremium');
+const navCountSbotFree = document.getElementById('navCountSbotFree');
+const navCountSystemFree = document.getElementById('navCountSystemFree');
+const freePlanList = document.getElementById('freePlanList');
+const premiumPlanList = document.getElementById('premiumPlanList');
+const toast = document.getElementById('toast');
+
+const commandsMenuToggle = document.getElementById('commandsMenuToggle');
+const commandsSubmenu = document.getElementById('commandsSubmenu');
+const rbotMenuToggle = document.getElementById('rbotMenuToggle');
+const rbotSubmenu = document.getElementById('rbotSubmenu');
+const sbotMenuToggle = document.getElementById('sbotMenuToggle');
+const sbotSubmenu = document.getElementById('sbotSubmenu');
+const systemMenuToggle = document.getElementById('systemMenuToggle');
+const systemSubmenu = document.getElementById('systemSubmenu');
+const subLinks = document.querySelectorAll('.sub-link');
+
+const breadcrumbBot = document.getElementById('breadcrumbBot');
+const heroBotLogo = document.getElementById('heroBotLogo');
+const mainHeroTitle = document.getElementById('mainHeroTitle');
+const tierBadge = document.getElementById('tierBadge');
+const tierSparkle = document.getElementById('tierSparkle');
+const tierBadgeText = document.getElementById('tierBadgeText');
+const sectionIndex = document.getElementById('sectionIndex');
+const sectionHeadingTitle = document.getElementById('sectionHeadingTitle');
+const sectionHeadingDesc = document.getElementById('sectionHeadingDesc');
+const toolbarHint = document.getElementById('toolbarHint');
+const sectionContainer = document.getElementById('sectionContainer');
+
+const langDropdown = document.getElementById('langDropdown');
+const langTrigger = document.getElementById('langTrigger');
+const currentLangFlag = document.getElementById('currentLangFlag');
+const currentLangCode = document.getElementById('currentLangCode');
+const langOptions = document.querySelectorAll('.lang-option');
+
+let language = localStorage.getItem('botdocs-language');
+let theme = localStorage.getItem('botdocs-theme');
+let activeTab = 'home';
+let toastTimeout;
+
+if (!translations[language]) language = 'pt';
+if (theme !== 'light') theme = 'dark';
+root.lang = language === 'pt' ? 'pt-BR' : language;
+root.dataset.theme = theme;
+
+document.querySelectorAll('[data-flag]').forEach((el) => {
+  const code = el.dataset.flag;
+  if (flagSvgs[code]) el.innerHTML = flagSvgs[code];
+});
+
+function currentCopyIcon() {
+  return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+}
+
+function checkIcon() {
+  return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+function renderPremiumPlans() {
+  const copy = translations[language];
+  if (freePlanList) {
+    freePlanList.replaceChildren();
+    copy.freeFeatures.forEach((feat) => {
+      const li = document.createElement('li');
+      li.className = 'plan-feature-item';
+      li.innerHTML = '<span class="plan-feature-dot" aria-hidden="true">•</span>';
+      const span = document.createElement('span');
+      span.textContent = feat;
+      li.append(span);
+      freePlanList.append(li);
+    });
+  }
+  if (premiumPlanList) {
+    premiumPlanList.replaceChildren();
+    copy.premiumFeatures.forEach((feat) => {
+      const li = document.createElement('li');
+      li.className = 'plan-feature-item';
+      li.innerHTML = '<span class="plan-feature-dot" aria-hidden="true">✦</span>';
+      const span = document.createElement('span');
+      span.textContent = feat;
+      li.append(span);
+      premiumPlanList.append(li);
+    });
+  }
+}
+
+function updateViewState() {
+  const copy = translations[language];
+  const isHome = activeTab === 'home';
+  const isPremiumPage = activeTab === 'premium';
+
+  homeView.hidden = !isHome;
+  premiumView.hidden = !isPremiumPage;
+  docsView.hidden = isHome || isPremiumPage;
+
+  homeNavBtn.classList.toggle('active', isHome);
+  premiumNavBtn.classList.toggle('active', isPremiumPage);
+  if (isHome) homeNavBtn.setAttribute('aria-current', 'page');
+  else homeNavBtn.removeAttribute('aria-current');
+  if (isPremiumPage) premiumNavBtn.setAttribute('aria-current', 'page');
+  else premiumNavBtn.removeAttribute('aria-current');
+
+  commandsMenuToggle.classList.toggle('active', !isHome && !isPremiumPage);
+
+  if (isHome) {
+    breadcrumbBot.textContent = copy.homeNav;
+    document.title = `${copy.homeNav} — AKATSUKI DOCS`;
+    rbotMenuToggle.classList.remove('active');
+    sbotMenuToggle.classList.remove('active');
+    systemMenuToggle.classList.remove('active');
+    subLinks.forEach((link) => {
+      link.classList.remove('active-sub');
+      link.removeAttribute('aria-current');
+    });
+    return;
+  }
+
+  if (isPremiumPage) {
+    breadcrumbBot.textContent = copy.premiumTabNav;
+    document.title = `${copy.premiumTabNav} — AKATSUKI DOCS`;
+    rbotMenuToggle.classList.remove('active');
+    sbotMenuToggle.classList.remove('active');
+    systemMenuToggle.classList.remove('active');
+    subLinks.forEach((link) => {
+      link.classList.remove('active-sub');
+      link.removeAttribute('aria-current');
+    });
+    return;
+  }
+
+  const isPremium = activeTab === 'rbot-premium';
+  const isSbot = activeTab === 'sbot-free';
+  const isSystem = activeTab === 'system-free';
+  const botName = isSystem ? 'AKAT System' : isSbot ? 'A̷K̷A̷T̷ Mangekyō' : 'A̷K̷A̷T̷ Security';
+
+  breadcrumbBot.textContent = botName;
+  mainHeroTitle.textContent = botName;
+  heroBotLogo.src = isSystem ? BOT_ICONS.system : isSbot ? BOT_ICONS.sbot : BOT_ICONS.rbot;
+  heroBotLogo.alt = `${botName} Logo`;
+
+  if (isSystem) {
+    sectionHeadingTitle.textContent = copy.systemNav;
+    sectionHeadingDesc.textContent = copy.systemDescription;
+    toolbarHint.textContent = copy.toolbarHint;
+    sectionIndex.textContent = '01';
+  } else if (isSbot) {
+    sectionHeadingTitle.textContent = copy.freeHeading;
+    sectionHeadingDesc.textContent = copy.sbotFreeDescription;
+    toolbarHint.textContent = copy.toolbarHintSbot;
+    sectionIndex.textContent = '01';
+  } else if (isPremium) {
+    sectionHeadingTitle.textContent = copy.premiumHeading;
+    sectionHeadingDesc.textContent = copy.premiumDescription;
+    toolbarHint.textContent = copy.toolbarHint;
+    sectionIndex.textContent = '02';
+  } else {
+    sectionHeadingTitle.textContent = copy.freeHeading;
+    sectionHeadingDesc.textContent = copy.freeDescription;
+    toolbarHint.textContent = copy.toolbarHint;
+    sectionIndex.textContent = '01';
+  }
+
+  tierBadge.classList.toggle('is-premium', isPremium);
+  tierSparkle.textContent = isPremium ? '✦' : '✳';
+  tierBadgeText.textContent = isPremium ? copy.premiumBadge : copy.freeBadge;
+  sectionIndex.classList.toggle('is-premium', isPremium);
+  document.title = `${botName} · ${isPremium ? copy.premiumHeading : copy.freeHeading} — AKATSUKI DOCS`;
+
+  rbotMenuToggle.classList.toggle('active', !isSbot && !isSystem);
+  sbotMenuToggle.classList.toggle('active', isSbot);
+  systemMenuToggle.classList.toggle('active', isSystem);
+
+  subLinks.forEach((link) => {
+    const selected = link.dataset.tab === activeTab;
+    link.classList.toggle('active-sub', selected);
+    if (selected) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function renderCommands() {
+  const copy = translations[language];
+  const countCommands = (list) => list.filter((item) => item.type !== 'separator').length;
+  if (navCountRbotFree) navCountRbotFree.textContent = String(countCommands(copy.tabs['rbot-free'])).padStart(2, '0');
+  if (navCountRbotPremium) navCountRbotPremium.textContent = String(countCommands(copy.tabs['rbot-premium'])).padStart(2, '0');
+  if (navCountSbotFree) navCountSbotFree.textContent = String(countCommands(copy.tabs['sbot-free'])).padStart(2, '0');
+  if (navCountSystemFree) navCountSystemFree.textContent = String(countCommands(copy.tabs['system-free'])).padStart(2, '0');
+
+  if (activeTab === 'home' || activeTab === 'premium') return;
+
+  const sourceList = copy.tabs[activeTab] || copy.tabs['rbot-free'];
+  const query = commandSearch.value.trim().toLocaleLowerCase(language);
+  const isSearching = query.length > 0;
+
+  const itemsToRender = sourceList.filter((item) => {
+    if (item.type === 'separator') return !isSearching;
+    return `${item.name} ${item.description}`.toLocaleLowerCase(language).includes(query);
+  });
+
+  const visibleCommandsCount = countCommands(itemsToRender);
+
+  commandList.replaceChildren();
+  commandCount.textContent = copy.commandCount(visibleCommandsCount);
+  emptyState.hidden = visibleCommandsCount > 0;
+
+  itemsToRender.forEach((item) => {
+    if (item.type === 'separator') {
+      const separator = document.createElement('div');
+      separator.className = 'command-separator';
+      separator.setAttribute('role', 'separator');
+      commandList.append(separator);
+      return;
+    }
+
+    const canCopy = item.copyable !== false;
+    const card = document.createElement('article');
+    card.className = `command-card${activeTab === 'rbot-premium' ? ' premium-card' : ''}${canCopy ? '' : ' no-copy'}`;
+
+    const textBlock = document.createElement('div');
+    textBlock.className = 'command-copy';
+    const name = document.createElement('code');
+    name.className = 'command-name';
+    name.textContent = item.name;
+    const description = document.createElement('p');
+    description.className = 'command-description';
+    description.textContent = item.description;
+    textBlock.append(name, description);
+
+    if (canCopy) {
+      const button = document.createElement('button');
+      button.className = 'copy-button';
+      button.type = 'button';
+      button.setAttribute('aria-label', copy.copyLabel(item.name));
+      button.title = copy.copyLabel(item.name);
+      button.innerHTML = currentCopyIcon();
+      const label = document.createElement('span');
+      label.className = 'copy-label';
+      label.textContent = copy.copy;
+      button.append(label);
+      button.addEventListener('click', () => copyCommand(item.name, button));
+      card.append(textBlock, button);
+    } else {
+      card.append(textBlock);
+    }
+
+    commandList.append(card);
+  });
+  commandList.setAttribute('aria-busy', 'false');
+}
+
+async function copyCommand(value, button) {
+  const copy = translations[language];
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+    await navigator.clipboard.writeText(value);
+    button.classList.add('copied');
+    button.innerHTML = checkIcon();
+    const label = document.createElement('span');
+    label.className = 'copy-label';
+    label.textContent = copy.copied;
+    button.append(label);
+    announce(copy.copiedToast);
+    window.setTimeout(() => renderCommands(), 1100);
+  } catch {
+    announce(copy.copyFailed);
+  }
+}
+
+function announce(message) {
+  window.clearTimeout(toastTimeout);
+  toast.textContent = message;
+  toast.classList.add('visible');
+  toastTimeout = window.setTimeout(() => toast.classList.remove('visible'), 2400);
+}
+
+function getViewForTab(tab) {
+  if (tab === 'home') return homeView;
+  if (tab === 'premium') return premiumView;
+  return docsView;
+}
+
+function switchTab(nextTab) {
+  if (nextTab !== 'home' && nextTab !== 'premium' && !translations[language].tabs[nextTab]) return;
+  if (activeTab === nextTab) return;
+
+  const outgoing = getViewForTab(activeTab);
+  const incoming = getViewForTab(nextTab);
+  activeTab = nextTab;
+  commandSearch.value = '';
+
+  if (outgoing !== incoming) {
+    outgoing.classList.add('tab-switching');
+    window.setTimeout(() => {
+      outgoing.classList.remove('tab-switching');
+      incoming.classList.add('tab-switching');
+      updateViewState();
+      renderCommands();
+      requestAnimationFrame(() => incoming.classList.remove('tab-switching'));
+    }, 120);
+  } else {
+    sectionContainer.classList.add('tab-switching');
+    window.setTimeout(() => {
+      updateViewState();
+      renderCommands();
+      sectionContainer.classList.remove('tab-switching');
+    }, 120);
+  }
+}
+
+function applyLanguage(nextLanguage) {
+  language = translations[nextLanguage] ? nextLanguage : 'pt';
+  localStorage.setItem('botdocs-language', language);
+  root.lang = language === 'pt' ? 'pt-BR' : language;
+
+  currentLangFlag.innerHTML = flagSvgs[language];
+  currentLangCode.textContent = language.toUpperCase();
+  langOptions.forEach((opt) => {
+    const isSelected = opt.dataset.lang === language;
+    opt.classList.toggle('active', isSelected);
+    opt.setAttribute('aria-selected', String(isSelected));
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const key = element.dataset.i18n;
+    if (typeof translations[language][key] === 'string') element.textContent = translations[language][key];
+  });
+
+  commandSearch.placeholder = translations[language].searchPlaceholder;
+  const themeLabel = theme === 'dark' ? translations[language].themeDark : translations[language].themeLight;
+  themeToggle.setAttribute('aria-label', themeLabel);
+  themeToggle.title = themeLabel;
+
+  renderPremiumPlans();
+  updateViewState();
+  renderCommands();
+}
+
+function applyTheme(nextTheme) {
+  theme = nextTheme === 'light' ? 'light' : 'dark';
+  root.dataset.theme = theme;
+  localStorage.setItem('botdocs-theme', theme);
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0a090b' : '#f8f5f4';
+  const label = theme === 'dark' ? translations[language].themeDark : translations[language].themeLight;
+  themeToggle.setAttribute('aria-label', label);
+  themeToggle.title = label;
+}
+
+function setLangMenuOpen(open) {
+  langDropdown.classList.toggle('open', open);
+  langTrigger.setAttribute('aria-expanded', String(open));
+}
+
+homeTriggers.forEach((el) => {
+  el.addEventListener('click', (event) => {
+    event.preventDefault();
+    switchTab('home');
+  });
+});
+
+premiumTriggers.forEach((el) => {
+  el.addEventListener('click', (event) => {
+    event.preventDefault();
+    switchTab('premium');
+  });
+});
+
+document.querySelectorAll('.discord-bar-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    btn.classList.add('btn-clicked');
+    window.setTimeout(() => btn.classList.remove('btn-clicked'), 180);
+  });
+});
+
+commandsMenuToggle.addEventListener('click', () => {
+  const isOpen = commandsSubmenu.classList.toggle('open');
+  commandsMenuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+rbotMenuToggle.addEventListener('click', () => {
+  const isOpen = rbotSubmenu.classList.toggle('open');
+  rbotMenuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+sbotMenuToggle.addEventListener('click', () => {
+  const isOpen = sbotSubmenu.classList.toggle('open');
+  sbotMenuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+systemMenuToggle.addEventListener('click', () => {
+  const isOpen = systemSubmenu.classList.toggle('open');
+  systemMenuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+subLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    switchTab(link.dataset.tab);
+  });
+});
+
+langTrigger.addEventListener('click', (event) => {
+  event.stopPropagation();
+  setLangMenuOpen(!langDropdown.classList.contains('open'));
+});
+
+langOptions.forEach((opt) => {
+  opt.addEventListener('click', () => {
+    applyLanguage(opt.dataset.lang);
+    setLangMenuOpen(false);
+  });
+});
+
+document.addEventListener('click', (event) => {
+  if (!langDropdown.contains(event.target)) {
+    setLangMenuOpen(false);
+  }
+});
+
+themeToggle.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+commandSearch.addEventListener('input', renderCommands);
+
+document.addEventListener('keydown', (event) => {
+  if (activeTab !== 'home' && activeTab !== 'premium' && event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    event.preventDefault();
+    commandSearch.focus();
+  }
+  if (event.key === 'Escape') {
+    if (langDropdown.classList.contains('open')) {
+      setLangMenuOpen(false);
+    } else if (document.activeElement === commandSearch) {
+      commandSearch.value = '';
+      renderCommands();
+      commandSearch.blur();
+    }
+  }
+});
+
+applyLanguage(language);
+applyTheme(theme);
+    </script>
+  </body>
+</html>
